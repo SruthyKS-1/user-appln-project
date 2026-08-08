@@ -1,0 +1,14 @@
+{% extends 'admin_/index.html' %}
+{% load static %}
+
+{% block content %}
+<h1 class="text-primary">Delete Book {{ book.title }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-control-lg p-3 mb-2 bg-info text-dark">
+        <h2>Are you sure?</h2>
+        <input type="submit" value="Confirm"/>
+    </div>
+</form>
+
+{% endblock %}

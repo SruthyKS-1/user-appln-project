@@ -1,0 +1,63 @@
+{% extends 'admin_/index.html' %}
+{% load static %}
+
+{% block content %}
+
+<form action="" method="post">
+    {% csrf_token %}
+    <div class="form-control form-control-lg">
+        <h1>List Books</h1>
+        <table class="table">
+            <tr>
+                <th>Sl no</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Publication</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+            {% for book in page %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>
+                    <ul>
+                       {% for publication in book.publication.all %}
+
+                            <li>
+                                {{ publication.publication }}
+                            </li>
+
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>{{ book.price }}</td>
+                <td>{{ book.quantity }}</td>
+                <td>
+                    <a href="{% url 'details' book.id %}" class="btn btn-primary" type="submit">Details</a>
+                    <a href="{% url 'update' book.id %}" class="btn btn-light" type="submit">Update</a>
+                    <a href="{% url 'delete' book.id %}" class="btn btn-danger" type="submit">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <nav aria-label="Page navigation example">
+          <ul class="pagination">
+              {% if page.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}">Previous</a></li>
+              {% endif %}
+              {% for num in page.paginator.page_range %}
+            <li class="page-item {% if page.number == num %}activate{% endif %}"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+              {% endfor %}
+              {% if page.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}">Next</a></li>
+              {% endif %}
+          </ul>
+        </nav>
+    </div>
+</form>
+
+{% endblock %}

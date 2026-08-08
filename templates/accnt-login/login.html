@@ -1,0 +1,25 @@
+{% extends 'admin_/index.html' %}
+{% load static %}
+{% block content %}
+<body>
+{% for msg in messages %}
+{{ msg }}
+{% endfor %}
+<form method="post">
+    {% csrf_token %}
+    <h3><strong>Login page</strong></h3><br/>
+    <label>Username:</label>
+    <input type="text" name="username" placeholder="Enter the username">
+
+    <label>Password:</label>
+    <input type="password" name="password" placeholder="Enter the Password">
+
+    <input type="submit" value="Login">
+
+</form>
+<br/>
+<br/>
+<h5>New user?Please register first</h5>
+<a href="{% url 'role_register' %}">Register</a>
+</body>
+{% endblock %}

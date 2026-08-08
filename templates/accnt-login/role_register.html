@@ -1,0 +1,24 @@
+{% extends 'admin_/index.html' %}
+{% load static %}
+{% block content %}
+<body>
+{% for msg in messages %}
+{{ msg }}
+{% endfor %}
+<form method="post">
+    {% csrf_token %}
+    <h3><strong>Register here</strong></h3><br/>
+    <label>Username:</label>
+    <input type="text" name="username" id="username" placeholder="Enter the username" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" id="password"  placeholder="Enter the Password" required>
+
+    <label>Confirm Password:</label>
+    <input type="password" name="password1" id="password1" placeholder="Confirm password" required>
+
+    <input type="submit" value="Register" onclick="showAlert()">
+</form>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+{% endblock %}

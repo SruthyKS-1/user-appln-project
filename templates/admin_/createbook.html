@@ -1,0 +1,18 @@
+{% extends 'admin_/index.html' %}
+{% load static %}
+
+{% block content %}
+
+    <h1 class="text-primary">Create Book</h1>
+    <p>
+        <a href="{% url 'author' %}" class="btn btn-warning">Create Author</a>&nbsp;&nbsp;
+        <a href="{% url 'publication' %}" class="btn btn-success">Create Publication</a>
+    </p>
+    <form action="" method="post" class="badge text-bg-info" enctype="multipart/form-data">
+        <div class="form-control form-control-lg text-bg-light">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="submit" value="Save">
+        </div>
+    </form>
+{% endblock %}

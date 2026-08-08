@@ -1,0 +1,32 @@
+{% extends 'admin_/index.html' %}
+{% load static %}
+
+{% block content %}
+    <h1 class="text-primary">{{ book.title }}: Details </h1>
+    <div class="card shadow-sm p-3 mb-2 .bg-info.bg-gradient" style="width: 25rem;">
+    {% if book.image %}
+        <img src="{{ book.image.url }}" alt="..">
+    {% else %}
+        <p>No Image available</p>
+    {% endif %}
+    <div class="card-body form-control-lg p-3 mb-2 bg-light text-dark">
+        <p class="card-text">
+        <h5 class="card-title fw-bold mb-1">{{ book.title }}<br/></h5>
+            by<br/> {{ book.author }}<br/>
+            Publication:
+        <ul>
+            {% for publication in book.publication.all %}
+
+                <li>
+                    {{ publication.publication }}
+                </li>
+
+            {% endfor %}
+        </ul>
+            Price: {{ book.price }}<br/>
+            Quantity: {{ book.quantity }}
+        </p>
+    </div>
+
+</div>
+{% endblock %}
